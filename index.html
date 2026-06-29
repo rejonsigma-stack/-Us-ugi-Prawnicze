@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kancelaria Radcy Prawnego</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            color: white;
+            background: linear-gradient(to bottom,#0f172a,#1e293b,#334155);
+        }
+
+        /* NAV */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #111827;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-weight: bold;
+            letter-spacing: 1px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #38bdf8;
+            }
+
+            to {
+                text-shadow: 0 0 15px #38bdf8;
+            }
+        }
+
+        /* MENU */
+        .menu {
+            display: flex;
+            gap: 12px;
+        }
+
+            .menu a {
+                background: white;
+                color: #0f172a;
+                padding: 10px 18px;
+                border-radius: 25px;
+                border: 2px solid white;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.3s;
+                text-decoration: none;
+            }
+
+                .menu a:hover {
+                    background: #38bdf8;
+                    color: white;
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(56,189,248,0.4);
+                }
+
+        /* STRONY */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 120px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 48px;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                opacity: 0.8;
+            }
+
+        /* BOX */
+        .box {
+            background: #1e293b;
+            width: 80%;
+            margin: auto;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        /* USŁUGI */
+        .services-title {
+            font-size: 28px;
+            color: #38bdf8;
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        /* KONTAKT */
+        .contact-box {
+            background: rgba(15,23,42,0.7);
+            backdrop-filter: blur(8px);
+            width: 60%;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #38bdf8;
+            line-height: 2.5;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 60px;
+            padding: 25px;
+            text-align: center;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        /* POPUP */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .popup-content {
+            background: #1e293b;
+            width: 360px;
+            height: 430px;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #38bdf8;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .popup button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #38bdf8;
+            color: white;
+        }
+
+            .popup button:hover {
+                transform: scale(1.05);
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <div class="navbar">
+        <div class="logo">Radca Prawny</div>
+
+        <div class="menu">
+            <a onclick="show('home')">Start</a>
+            <a onclick="openPopup()">Usługi</a>
+        </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Grzegorz Lisiński</h1>
+            <p>Radca prawny – profesjonalna pomoc prawna</p>
+        </div>
+    </div>
+
+    <!-- USŁUGI -->
+    <div id="services" class="page">
+        <div class="box">
+            <h2>Usługi</h2>
+
+            <div style="font-size:22px; line-height:2.3; margin-top:20px;">
+                ✔ Usługi prawne<br>
+                ✔ Reprezentacja w sądzie<br>
+                ✔ Porady prawne<br>
+            </div>
+
+            <div class="services-title" onclick="goContact()">
+                Proszę o kontakt
+            </div>
+        </div>
+
+        <footer>
+            📞 503 832 490<br>
+            ✉ grzegorz.lisinski@partnerzy.org.pl
+        </footer>
+    </div>
+
+    <!-- KONTAKT -->
+    <div id="contact" class="page">
+        <div class="contact-box">
+            <div><b style="color:#38bdf8;">Telefon:</b> 503 832 490</div>
+            <div><b style="color:#38bdf8;">Email:</b> grzegorz.lisinski@partnerzy.org.pl</div>
+        </div>
+    </div>
+
+    <!-- POPUP -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+
+            <h3>Usługi są wstrzymane</h3>
+
+            <p style="margin-top:15px; line-height:1.6;">
+                Aktualnie kancelaria nie przyjmuje nowych spraw.<br><br>
+
+                Usługi zostaną zrealizowane po zakończeniu wakacji.<br><br>
+
+                Prosimy o wyrozumiałość.
+            </p>
+
+            <button onclick="goServices()">OK</button>
+        </div>
+    </div>
+
+    <script>
+
+        function show(page) {
+            document.querySelectorAll(".page").forEach(p => {
+                p.classList.remove("active");
+            });
+            document.getElementById(page).classList.add("active");
+        }
+
+        function openPopup() {
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function goServices() {
+            document.getElementById("popup").style.display = "none";
+            show("services");
+        }
+
+        function goContact() {
+            show("contact");
+        }
+
+    </script>
+
+</body>
+</html>
